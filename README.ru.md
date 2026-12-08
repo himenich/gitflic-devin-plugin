@@ -124,7 +124,7 @@ devin auth login
 
 2. Откройте **Customize → Plugins**.
 3. Нажмите **+** / **Add plugin → Upload .zip**.
-4. Выберите скачанный ZIP или созданный файл из `dist/`, например `dist/gitflic-devin-plugin-v0.3.0.zip`.
+4. Выберите скачанный ZIP или созданный файл из `dist/`, например `dist/gitflic-devin-plugin-v0.3.1.zip`.
 5. Выберите нужный scope; для личного использования обычно **Myself**.
 6. Откройте **Customize → MCPs**, найдите **gitflic** и нажмите **Connect**.
 
