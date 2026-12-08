@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "gitflic": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/gitflic-devin-plugin/scripts/gitflic-mcp.js"
+      ],
+      "env": {
+        "GITFLIC_TOKEN": "${GITFLIC_TOKEN}",
+        "GITFLIC_API_URL": "${GITFLIC_API_URL}"
+      }
+    }
+  }
+}
