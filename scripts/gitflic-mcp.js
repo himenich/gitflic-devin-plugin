@@ -271,8 +271,8 @@ const tools = [
     annotations: { readOnlyHint: false, destructiveHint: false },
     handler: async a => result(await api('POST', `${projectPath(a.ownerAlias, a.projectAlias)}/issue`, { body: {
       title: required(a.title, 'title'), description: required(a.description, 'description'), status: { id: a.status || 'OPEN' },
-      ...(asObjects(a.assignedUserIds) ? { assignedUsers: asObjects(a.assignedUserIds) } : {}),
-      ...(asObjects(a.labelIds) ? { labels: asObjects(a.labelIds) } : {})
+      assignedUsers: asObjects(a.assignedUserIds) || [],
+      labels: asObjects(a.labelIds) || []
     } }))
   },
   {
@@ -284,13 +284,16 @@ const tools = [
     },
     annotations: { readOnlyHint: false, destructiveHint: false },
     handler: async a => {
-      const body = {};
-      if (a.title !== undefined) body.title = a.title;
-      if (a.description !== undefined) body.description = a.description;
-      if (a.status !== undefined) body.status = { id: a.status };
-      if (a.assignedUserIds !== undefined) body.assignedUsers = asObjects(a.assignedUserIds);
-      if (a.labelIds !== undefined) body.labels = asObjects(a.labelIds);
-      return result(await api('PUT', `${projectPath(a.ownerAlias, a.projectAlias)}/issue/${a.localId}/edit`, { body }));
+      const pp = projectPath(a.ownerAlias, a.projectAlias);
+      const existing = await api('GET', `${pp}/issue/${a.localId}`);
+      const body = {
+        title: a.title !== undefined ? a.title : existing.title,
+        description: a.description !== undefined ? a.description : existing.description,
+        status: a.status !== undefined ? { id: a.status } : existing.status,
+        assignedUsers: a.assignedUserIds !== undefined ? asObjects(a.assignedUserIds) : (existing.assignedUsers || []),
+        labels: a.labelIds !== undefined ? asObjects(a.labelIds) : (existing.labels || [])
+      };
+      return result(await api('PUT', `${pp}/issue/${a.localId}/edit`, { body }));
     }
   },
   {
