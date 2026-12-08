@@ -166,6 +166,13 @@ function withPaging(base) {
 
 const tools = [
   {
+    name: 'gitflic_get_current_user',
+    description: 'Get the authenticated GitFlic user. Useful for verifying token identity and scopes.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+    handler: async () => result(await api('GET', '/user/me'))
+  },
+  {
     name: 'gitflic_list_projects',
     description: 'List GitFlic projects owned by the authenticated user, optionally filtered by title.',
     inputSchema: { type: 'object', properties: { q: { type: 'string' }, ...paging }, additionalProperties: false },
