@@ -116,7 +116,7 @@ devin auth login
 
 Используйте этот вариант, если плагин должен появиться в **Customize → Plugins** для cloud-сессий или если Devin Cloud не имеет доступа к git-репозиторию.
 
-1. Соберите ZIP-пакет:
+1. Скачайте свежий ZIP-asset плагина из [GitHub Releases](https://github.com/himenich/gitflic-devin-plugin/releases) или соберите его самостоятельно:
 
    ```powershell
    .\scripts\package-plugin.ps1
@@ -130,7 +130,7 @@ devin auth login
 
 2. Откройте **Customize → Plugins**.
 3. Нажмите **+** / **Add plugin → Upload .zip**.
-4. Выберите созданный файл из `dist/`, например `dist/gitflic-devin-plugin-v0.3.0.zip`.
+4. Выберите скачанный ZIP или созданный файл из `dist/`, например `dist/gitflic-devin-plugin-v0.3.0.zip`.
 5. Выберите нужный scope; для личного использования обычно **Myself**.
 6. Откройте **Customize → MCPs**, найдите **gitflic** и нажмите **Connect**.
 

@@ -116,7 +116,7 @@ On Windows, `--local` installs require permission to create symlinks. If that fa
 
 Use this option when you want the plugin to appear in **Customize → Plugins** for cloud sessions, or when Devin Cloud cannot access the git repository.
 
-1. Build the ZIP package:
+1. Download the latest plugin ZIP asset from [GitHub Releases](https://github.com/himenich/gitflic-devin-plugin/releases), or build it yourself:
 
    ```powershell
    .\scripts\package-plugin.ps1
@@ -130,7 +130,7 @@ Use this option when you want the plugin to appear in **Customize → Plugins** 
 
 2. Open **Customize → Plugins**.
 3. Click **+** / **Add plugin → Upload .zip**.
-4. Select the generated file from `dist/`, for example `dist/gitflic-devin-plugin-v0.3.0.zip`.
+4. Select the downloaded ZIP or the generated file from `dist/`, for example `dist/gitflic-devin-plugin-v0.3.0.zip`.
 5. Choose the desired scope, usually **Myself** for personal use.
 6. Open **Customize → MCPs**, find **gitflic**, and click **Connect**.
 
