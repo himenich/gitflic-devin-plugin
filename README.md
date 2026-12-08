@@ -130,7 +130,7 @@ Use this option when you want the plugin to appear in **Customize → Plugins** 
 
 2. Open **Customize → Plugins**.
 3. Click **+** / **Add plugin → Upload .zip**.
-4. Select the generated file from `dist/`, for example `dist/gitflic-devin-plugin-v0.2.0.zip`.
+4. Select the generated file from `dist/`, for example `dist/gitflic-devin-plugin-v0.3.0.zip`.
 5. Choose the desired scope, usually **Myself** for personal use.
 6. Open **Customize → MCPs**, find **gitflic**, and click **Connect**.
 

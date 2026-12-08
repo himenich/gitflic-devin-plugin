@@ -3,7 +3,7 @@
 
 const { spawnSync } = require('child_process');
 
-const SERVER = { name: 'gitflic-mcp', version: '0.2.0' };
+const SERVER = { name: 'gitflic-mcp', version: '0.3.0' };
 const DEFAULT_API = 'https://api.gitflic.ru';
 let cachedToken = null;
 let inputBuffer = Buffer.alloc(0);

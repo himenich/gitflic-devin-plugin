@@ -1,11 +1,11 @@
 {
   "name": "gitflic",
   "displayName": "GitFlic",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Inspect and manage GitFlic repositories, issues, merge requests, files, commits, and CI pipelines",
   "shortDescription": "Repos, issues, merge requests and CI",
   "homepage": "https://gitflic.ru",
-  "repository": "https://gitflic.example.com/project/exampleuser/gitflic-devin-plugin.git",
+  "repository": "https://github.com/himenich/gitflic-devin-plugin.git",
   "license": "MIT",
   "keywords": [
     "Development Tools",
