@@ -74,12 +74,6 @@ devin plugins install https://github.com/himenich/gitflic-devin-plugin.git
 & "$env:LOCALAPPDATA\Programs\Devin\resources\app\extensions\windsurf\devin\bin\devin.exe" plugins install https://github.com/himenich/gitflic-devin-plugin.git
 ```
 
-Также можно установить из зеркала в GitFlic:
-
-```powershell
-devin plugins install https://gitflic.example.com/project/exampleuser/gitflic-devin-plugin.git
-```
-
 Если вход в Devin CLI ещё не выполнен:
 
 ```powershell
@@ -145,12 +139,6 @@ ZIP-загрузка является снимком версии. После и
 | `GITFLIC_TOKEN` | Токен от `gitflic.ru` | Токен от вашего self-hosted instance |
 | `GITFLIC_API_URL` | Пусто или `https://api.gitflic.ru` | `https://gitflic.example.com` или `https://gitflic.example.com/rest-api` |
 
-Для исходного self-hosted сервера этого проекта URL:
-
-```text
-https://gitflic.example.com
-```
-
 ### 4. Проверьте установку
 
 Запустите новую сессию Devin и выполните:
@@ -188,13 +176,13 @@ node --check scripts/gitflic-mcp.js
 node scripts/smoke-test.mjs
 ```
 
-По умолчанию smoke-тесты используют исходный self-hosted test instance `https://gitflic.example.com/rest-api`. Чтобы проверить другой instance, явно задайте `GITFLIC_API_URL` и `GITFLIC_TOKEN`.
+Smoke-тесты используют значения `GITFLIC_API_URL` и `GITFLIC_TOKEN` из окружения. Задайте обе переменные явно перед запуском; без токена API-вызов завершится ошибкой аутентификации.
 
-Дополнительные проверки:
+Дополнительные проверки требуют `GITFLIC_TEST_OWNER` и `GITFLIC_TEST_PROJECT`, указывающие на тестовый проект целевого instance:
 
 ```bash
-node scripts/api-smoke-test.mjs
-node scripts/write-smoke-test.mjs
+GITFLIC_TEST_OWNER=your-alias GITFLIC_TEST_PROJECT=your-test-project node scripts/api-smoke-test.mjs
+GITFLIC_TEST_OWNER=your-alias GITFLIC_TEST_PROJECT=your-test-project node scripts/write-smoke-test.mjs
 ```
 
 `write-smoke-test.mjs` создаёт реальные тестовые объекты в выбранном проекте, комментирует и закрывает их. Запускайте его только в disposable/test проекте.
@@ -207,10 +195,9 @@ node scripts/write-smoke-test.mjs
 - `gitflic_api_request` — это escape hatch для полного REST API, он может быть destructive.
 - Необязательный fallback в git credential только читает уже сохранённый credential для выбранного API host; он не записывает и не отображает его.
 
-## Зеркала репозитория
+## Репозиторий
 
 - GitHub: `https://github.com/himenich/gitflic-devin-plugin`
-- GitFlic: `https://gitflic.example.com/project/exampleuser/gitflic-devin-plugin`
 
 ## Лицензия
 

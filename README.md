@@ -74,12 +74,6 @@ If `devin` is not on `PATH` on Windows, use the bundled CLI path:
 & "$env:LOCALAPPDATA\Programs\Devin\resources\app\extensions\windsurf\devin\bin\devin.exe" plugins install https://github.com/himenich/gitflic-devin-plugin.git
 ```
 
-Alternatively, install from the GitFlic mirror:
-
-```powershell
-devin plugins install https://gitflic.example.com/project/exampleuser/gitflic-devin-plugin.git
-```
-
 If you are not logged in yet:
 
 ```powershell
@@ -145,12 +139,6 @@ In **Customize → MCPs → gitflic → Connect**, configure:
 | `GITFLIC_TOKEN` | Token from `gitflic.ru` | Token from your self-hosted instance |
 | `GITFLIC_API_URL` | Empty or `https://api.gitflic.ru` | `https://gitflic.example.com` or `https://gitflic.example.com/rest-api` |
 
-For this project's original self-hosted installation, the URL is:
-
-```text
-https://gitflic.example.com
-```
-
 ### 4. Verify the installation
 
 Start a new Devin session and run:
@@ -188,13 +176,13 @@ node --check scripts/gitflic-mcp.js
 node scripts/smoke-test.mjs
 ```
 
-By default the smoke tests use the original self-hosted test instance `https://gitflic.example.com/rest-api`. Set `GITFLIC_API_URL` and `GITFLIC_TOKEN` explicitly to test another instance.
+The smoke tests use whatever `GITFLIC_API_URL` and `GITFLIC_TOKEN` are set to. Set both explicitly before running them; without a token the API smoke call will fail with an authentication error.
 
-Additional validation scripts:
+Additional validation scripts require `GITFLIC_TEST_OWNER` and `GITFLIC_TEST_PROJECT` pointing to a test project on the target instance:
 
 ```bash
-node scripts/api-smoke-test.mjs
-node scripts/write-smoke-test.mjs
+GITFLIC_TEST_OWNER=your-alias GITFLIC_TEST_PROJECT=your-test-project node scripts/api-smoke-test.mjs
+GITFLIC_TEST_OWNER=your-alias GITFLIC_TEST_PROJECT=your-test-project node scripts/write-smoke-test.mjs
 ```
 
 `write-smoke-test.mjs` creates real test objects in the selected project, comments on them, and closes them. Use it only in a disposable/test project.
@@ -207,10 +195,9 @@ node scripts/write-smoke-test.mjs
 - `gitflic_api_request` is an escape hatch for the full REST API and can be destructive.
 - The optional git-credential fallback only reads an already configured credential for the selected API host; it does not write or display it.
 
-## Repository mirrors
+## Repository
 
 - GitHub: `https://github.com/himenich/gitflic-devin-plugin`
-- GitFlic: `https://gitflic.example.com/project/exampleuser/gitflic-devin-plugin`
 
 ## License
 

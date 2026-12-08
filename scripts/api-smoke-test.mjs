@@ -5,11 +5,15 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const server = path.join(root, 'scripts', 'gitflic-mcp.js');
-const ownerAlias = process.env.GITFLIC_TEST_OWNER || 'exampleuser';
-const projectAlias = process.env.GITFLIC_TEST_PROJECT || 'my-project';
+if (!process.env.GITFLIC_TEST_OWNER || !process.env.GITFLIC_TEST_PROJECT) {
+  console.error('Set GITFLIC_TEST_OWNER and GITFLIC_TEST_PROJECT (plus GITFLIC_TOKEN, and GITFLIC_API_URL for self-hosted) before running this test.');
+  process.exit(1);
+}
+const ownerAlias = process.env.GITFLIC_TEST_OWNER;
+const projectAlias = process.env.GITFLIC_TEST_PROJECT;
 const child = spawn(process.execPath, [server], {
   stdio: ['pipe', 'pipe', 'pipe'],
-  env: { ...process.env, GITFLIC_API_URL: process.env.GITFLIC_API_URL || 'https://gitflic.example.com/rest-api' }
+  env: { ...process.env }
 });
 
 let stdout = '';
@@ -76,15 +80,33 @@ try {
   const checks = [
     ['gitflic_get_project', base],
     ['gitflic_list_branches', { ...base, size: 5 }],
-    ['gitflic_list_files', { ...base, size: 5 }],
-    ['gitflic_get_file', { ...base, path: 'README.md' }],
+    ['gitflic_list_files', { ...base, size: 5 }]
+  ];
+  const results = [];
+  for (const [name, args] of checks) {
+    const r = await call(name, args);
+    results.push({ tool: name, ok: r.ok, result: r.ok ? summarize(r.text) : r.text.slice(0, 180) });
+  }
+
+  let filePath = process.env.GITFLIC_TEST_FILE || '';
+  if (!filePath) {
+    try {
+      const filesResult = await call('gitflic_list_files', { ...base, size: 20 });
+      const parsed = JSON.parse(filesResult.text);
+      const embedded = parsed?._embedded ? Object.values(parsed._embedded)[0] : parsed;
+      const list = Array.isArray(embedded) ? embedded : [];
+      const first = list.flat().find(entry => entry && (entry.path || entry.name) && entry.isTree !== true && entry.tree !== true && !entry.isDirectory);
+      filePath = first && (first.path || first.name) || '';
+    } catch {}
+  }
+  const rest = [
+    ['gitflic_get_file', { ...base, path: filePath || 'README.md' }],
     ['gitflic_list_commits', { ...base, size: 3 }],
     ['gitflic_list_issues', { ...base, size: 3 }],
     ['gitflic_list_merge_requests', { ...base, size: 3 }],
     ['gitflic_list_pipelines', { ...base, size: 3 }]
   ];
-  const results = [];
-  for (const [name, args] of checks) {
+  for (const [name, args] of rest) {
     const r = await call(name, args);
     results.push({ tool: name, ok: r.ok, result: r.ok ? summarize(r.text) : r.text.slice(0, 180) });
   }

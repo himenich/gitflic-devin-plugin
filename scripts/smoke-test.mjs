@@ -7,7 +7,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const server = path.join(root, 'scripts', 'gitflic-mcp.js');
 const child = spawn(process.execPath, [server], {
   stdio: ['pipe', 'pipe', 'pipe'],
-  env: { ...process.env, GITFLIC_API_URL: process.env.GITFLIC_API_URL || 'https://gitflic.example.com/rest-api' }
+  env: { ...process.env }
 });
 
 let stdout = '';

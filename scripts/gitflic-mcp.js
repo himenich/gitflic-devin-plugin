@@ -146,7 +146,7 @@ async function resolveCommitHash(ownerAlias, projectAlias, ref) {
   return branch.hash || branch.alias || branch.id;
 }
 
-const owner = { type: 'string', description: 'Project owner alias, for example exampleuser' };
+const owner = { type: 'string', description: 'Project owner alias (user or team), for example myusername' };
 const project = { type: 'string', description: 'Project alias, for example my-project' };
 const paging = {
   page: { type: 'integer', minimum: 0, default: 0 },
@@ -196,7 +196,8 @@ const tools = [
     inputSchema: {
       type: 'object',
       properties: {
-        title: { type: 'string' }, alias: { type: 'string' }, ownerAlias: { type: 'string', default: 'exampleuser' },
+        title: { type: 'string' }, alias: { type: 'string' },
+        ownerAlias: { type: 'string', description: 'Owner user/team alias. Defaults to the authenticated user.' },
         ownerAliasType: { type: 'string', enum: ['USER', 'TEAM', 'COMPANY'], default: 'USER' },
         language: { type: 'string', default: 'markdown' }, description: { type: 'string' },
         isPrivate: { type: 'boolean', default: true }
@@ -204,11 +205,19 @@ const tools = [
       required: ['title', 'alias'], additionalProperties: false
     },
     annotations: { readOnlyHint: false, destructiveHint: false },
-    handler: async a => result(await api('POST', '/project', { body: {
-      title: required(a.title, 'title'), alias: required(a.alias, 'alias'), ownerAlias: a.ownerAlias || 'exampleuser',
-      ownerAliasType: a.ownerAliasType || 'USER', language: a.language || 'markdown', description: a.description || '',
-      isPrivate: a.isPrivate !== false
-    } }))
+    handler: async a => {
+      let ownerAlias = a.ownerAlias;
+      if (!ownerAlias) {
+        const me = await api('GET', '/user/me');
+        ownerAlias = me && me.username;
+        if (!ownerAlias) throw new Error('Could not resolve the authenticated user; pass ownerAlias explicitly.');
+      }
+      return result(await api('POST', '/project', { body: {
+        title: required(a.title, 'title'), alias: required(a.alias, 'alias'), ownerAlias,
+        ownerAliasType: a.ownerAliasType || 'USER', language: a.language || 'markdown', description: a.description || '',
+        isPrivate: a.isPrivate !== false
+      } }));
+    }
   },
   {
     name: 'gitflic_list_branches',

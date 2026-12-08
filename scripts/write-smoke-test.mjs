@@ -5,11 +5,15 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const server = path.join(root, 'scripts', 'gitflic-mcp.js');
-const ownerAlias = process.env.GITFLIC_TEST_OWNER || 'exampleuser';
-const projectAlias = process.env.GITFLIC_TEST_PROJECT || 'gitflic-devin-plugin';
+if (!process.env.GITFLIC_TEST_OWNER || !process.env.GITFLIC_TEST_PROJECT) {
+  console.error('Set GITFLIC_TEST_OWNER and GITFLIC_TEST_PROJECT (plus GITFLIC_TOKEN, and GITFLIC_API_URL for self-hosted) before running this test.');
+  process.exit(1);
+}
+const ownerAlias = process.env.GITFLIC_TEST_OWNER;
+const projectAlias = process.env.GITFLIC_TEST_PROJECT;
 const child = spawn(process.execPath, [server], {
   stdio: ['pipe', 'pipe', 'pipe'],
-  env: { ...process.env, GITFLIC_API_URL: process.env.GITFLIC_API_URL || 'https://gitflic.example.com/rest-api' }
+  env: { ...process.env }
 });
 
 let stdout = '';
