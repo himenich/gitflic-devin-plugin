@@ -17,7 +17,8 @@
     "gitflic": {
       "command": "node",
       "args": [
-        "scripts/gitflic-mcp.js"
+        "-e",
+        "const p=process.env.PLUGIN_ROOT||process.env.CLAUDE_PLUGIN_ROOT||'${PLUGIN_ROOT}';require(require('path').join(p.includes('${')?process.cwd():p,'scripts/gitflic-mcp.js'))"
       ],
       "env": {
         "GITFLIC_TOKEN": "${GITFLIC_TOKEN}",
