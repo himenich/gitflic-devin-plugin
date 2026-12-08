@@ -1,7 +1,7 @@
 {
   "name": "gitflic",
   "displayName": "GitFlic",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Inspect and manage GitFlic repositories, issues, merge requests, files, commits, and CI pipelines",
   "shortDescription": "Repos, issues, merge requests and CI",
   "homepage": "https://gitflic.ru",
@@ -22,8 +22,9 @@
       ],
       "env": {
         "GITFLIC_TOKEN": "${GITFLIC_TOKEN}",
-        "GITFLIC_API_URL": "https://gitflic.example.com/rest-api"
-      }
+        "GITFLIC_API_URL": "${GITFLIC_API_URL}"
+      },
+      "description": "GitFlic API. Defaults to cloud https://api.gitflic.ru; set GITFLIC_API_URL to a self-hosted base URL or /rest-api endpoint when connecting."
     }
   }
 }

@@ -1,6 +1,6 @@
 ---
 name: gitflic
-description: Work with GitFlic projects, repositories, files, branches, commits, issues, merge requests, and CI pipelines through the gitflic MCP tools. Use when the user asks about GitFlic, repositories hosted on gitflic.example.com, GitFlic issues/MRs, or project automation.
+description: Work with GitFlic projects, repositories, files, branches, commits, issues, merge requests, and CI pipelines through the gitflic MCP tools. Use when the user asks about GitFlic cloud or self-hosted repositories, GitFlic issues/MRs, or project automation.
 ---
 
 # GitFlic
@@ -9,9 +9,10 @@ Use the `mcp__gitflic__*` tools for GitFlic API operations instead of hand-writi
 
 ## Defaults
 
-- The default instance is the self-hosted `https://gitflic.example.com/rest-api` endpoint.
-- The usual owner alias is `exampleuser`, but always confirm it with `gitflic_list_projects` or the user when uncertain.
-- The MCP server can use `GITFLIC_TOKEN`; on this Windows machine it also falls back to the Git credential stored for `gitflic.example.com` in Windows Credential Manager.
+- The default instance is the GitFlic cloud API at `https://api.gitflic.ru`.
+- A self-hosted instance can be selected with `GITFLIC_API_URL`; either the instance base URL or its `/rest-api` endpoint works.
+- Always confirm the owner/project alias with `gitflic_list_projects` or the user when uncertain.
+- The MCP server uses `GITFLIC_TOKEN`. If it is absent, it may fall back to a Git credential already stored for the configured API host; never print or commit that token.
 
 ## Common workflows
 

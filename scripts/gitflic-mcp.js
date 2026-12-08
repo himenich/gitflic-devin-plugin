@@ -3,8 +3,8 @@
 
 const { spawnSync } = require('child_process');
 
-const SERVER = { name: 'gitflic-mcp', version: '0.1.0' };
-const DEFAULT_API = 'https://gitflic.example.com/rest-api';
+const SERVER = { name: 'gitflic-mcp', version: '0.2.0' };
+const DEFAULT_API = 'https://api.gitflic.ru';
 let cachedToken = null;
 let inputBuffer = Buffer.alloc(0);
 let framing = null;
@@ -13,11 +13,15 @@ function apiBase() {
   const configured = [process.env.GITFLIC_API_URL, process.env.GITFLIC_URL]
     .find(value => value && !value.includes('${'));
   const raw = (configured || DEFAULT_API).replace(/\/+$/, '');
+  let url;
+  try { url = new URL(raw); } catch { return raw.endsWith('/rest-api') ? raw : `${raw}/rest-api`; }
+  if (url.host === 'api.gitflic.ru') return `${url.protocol}//${url.host}${url.pathname === '/' ? '' : url.pathname}`.replace(/\/+$/, '');
+  if (url.host === 'gitflic.ru' || url.host === 'www.gitflic.ru') return 'https://api.gitflic.ru';
   return raw.endsWith('/rest-api') ? raw : `${raw}/rest-api`;
 }
 
 function apiHost() {
-  try { return new URL(apiBase()).host; } catch { return 'gitflic.example.com'; }
+  try { return new URL(apiBase()).host; } catch { return 'api.gitflic.ru'; }
 }
 
 function usableToken(value) {

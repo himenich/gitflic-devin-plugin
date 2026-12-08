@@ -2,9 +2,16 @@
 
 Devin plugin that provides a local MCP server for GitFlic. It exposes structured tools for projects, branches, commits, files, issues, merge requests, and CI/CD pipelines.
 
-The default API endpoint is the self-hosted instance:
+The default API endpoint is the hosted GitFlic cloud service:
 
 ```text
+https://api.gitflic.ru
+```
+
+For a self-hosted instance, set `GITFLIC_API_URL` when connecting the plugin's MCP server. Either the instance base URL or its `/rest-api` URL works, for example:
+
+```text
+https://gitflic.example.com
 https://gitflic.example.com/rest-api
 ```
 
@@ -34,10 +41,10 @@ Do not commit the token.
 Resolution order used by `scripts/gitflic-mcp.js`:
 
 1. `GITFLIC_TOKEN` environment variable / plugin credential substitution.
-2. On Windows, the git credential stored for `https://gitflic.example.com` in Windows Credential Manager.
-3. As a fallback on other platforms, `git credential fill` for the API host.
+2. On Windows, the git credential stored for the configured API host in Windows Credential Manager.
+3. As a fallback on other platforms, `git credential fill` for the configured API host.
 
-`GITFLIC_API_URL` or `GITFLIC_URL` can point at another self-hosted GitFlic instance. Values may include or omit `/rest-api`.
+`GITFLIC_API_URL` or `GITFLIC_URL` selects the instance. If unset or left as an unresolved plugin placeholder, the server uses `https://api.gitflic.ru`. For self-hosted instances, values may include or omit `/rest-api`. `https://gitflic.ru` is normalized to `https://api.gitflic.ru`.
 
 ## Install
 
