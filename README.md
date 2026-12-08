@@ -39,19 +39,21 @@ Resolution order used by `scripts/gitflic-mcp.js`:
 
 `GITFLIC_API_URL` or `GITFLIC_URL` can point at another self-hosted GitFlic instance. Values may include or omit `/rest-api`.
 
-## Install for development
+## Install
 
-From this checkout:
+Recommended on this machine — install from GitFlic:
 
-```bash
+```powershell
+& "$env:LOCALAPPDATA\Programs\Devin\resources\app\extensions\windsurf\devin\bin\devin.exe" plugins install https://gitflic.example.com/project/exampleuser/gitflic-devin-plugin.git
+```
+
+For linked development you can use:
+
+```powershell
 devin plugins install --local D:\project\gitflic-devin-plugin
 ```
 
-Or, after pushing this repository to GitFlic:
-
-```bash
-devin plugins install https://gitflic.example.com/project/exampleuser/gitflic-devin-plugin.git
-```
+On Windows, `--local` requires permission to create symlinks (Developer Mode or an appropriately privileged terminal). Installing from the Git URL does not.
 
 Then start a new Devin session and use `/gitflic:gitflic` or ask Devin to work with GitFlic.
 
